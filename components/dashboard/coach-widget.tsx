@@ -23,16 +23,16 @@ export function CoachWidget() {
         <div className="rounded-lg border border-border-subtle bg-surface-2 p-4">
           <p className="text-sm text-ink-2">{coach.suggestion}</p>
           <Button asChild size="sm" className="mt-3">
-            <Link href="/coach/mock-interview">Start session</Link>
+            <Link href="/coach?tab=mock-interview">Start session</Link>
           </Button>
         </div>
 
         <div className="flex flex-col items-start gap-1">
           <Button asChild variant="ghost" size="sm" className="px-2">
-            <Link href="/coach/resume-review">Resume review</Link>
+            <Link href="/coach?tab=resume-review">Resume review</Link>
           </Button>
           <Button asChild variant="ghost" size="sm" className="px-2">
-            <Link href="/coach/salary-negotiation">Salary negotiation prep</Link>
+            <Link href="/coach?tab=salary-prep">Salary negotiation prep</Link>
           </Button>
         </div>
       </Card.Body>

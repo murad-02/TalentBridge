@@ -30,10 +30,23 @@ export const navItems: NavItem[] = [
   { label: "Settings", href: "/settings", icon: Settings },
 ];
 
+/**
+ * Routes shown in the top bar that don't have their own sidebar entry (the nav
+ * itself is fixed per Module 5).
+ */
+const extraTitles: { prefix: string; label: string }[] = [
+  { prefix: "/skills", label: "Skill assessments" },
+];
+
 /** Title shown in the top bar for the current route. */
 export function titleForPath(pathname: string): string {
   const match = navItems.find(
     (item) => pathname === item.href || pathname.startsWith(item.href + "/"),
   );
-  return match?.label ?? "Dashboard";
+  if (match) return match.label;
+
+  const extra = extraTitles.find(
+    (e) => pathname === e.prefix || pathname.startsWith(e.prefix + "/"),
+  );
+  return extra?.label ?? "Dashboard";
 }
